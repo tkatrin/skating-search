@@ -1,0 +1,15 @@
+{
+  "seed": 20260605,
+  "n": 24,
+  "judgments": 240,
+  "public_metrics": [
+    0.15483083945154005,
+    0.188579757974531,
+    0.23681863110080126
+  ],
+  "sha256": {
+    "public.tsv": "22c69e69df897f880dc8f05b983352fa37037c0ee2cd7945e71a5b7da3bdf724",
+    "cp2_pool.csv": "68ac88e7867d87fd8caeba8a75de3fee458f714665997abf95c86427f7e57148",
+    "cp2_metrics.csv": "07d33495e8ea9a001b9a8612e1391329f2e25971958f6e52df4de14fdd552d52"
+  }
+}

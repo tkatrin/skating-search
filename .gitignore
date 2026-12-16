@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv*/
+build/
+.cache/
+.ruff_cache/
+
+.local-runtime
+team_review/

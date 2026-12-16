@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkateSearch • Поиск по прокатам</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a34;background:#f4f7f5;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header>div{max-width:1180px;margin:auto;padding:0 32px}header{background:#0b3834;color:white}header>div{display:flex;align-items:center;gap:14px;padding-block:22px}header b{font-size:23px;letter-spacing:-.7px}header small{margin-left:auto;color:#b9d8cd}svg{width:44px;height:40px}h1{font-size:clamp(28px,4vw,45px);letter-spacing:-1.6px;margin:32px 0 4px;line-height:1.13}p{margin:10px 0;color:#456a60}nav{display:flex;gap:18px;border-bottom:1px solid #cddcd5;margin:21px 0}button,input,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #cadbd3;border-radius:8px;padding:10px 14px}input{cursor:text;min-width:160px;flex:1}nav button{background:none;border:none;border-radius:0;padding:12px 0;font-weight:600}nav .sel{border-bottom:3px solid #008564;color:#006c53}section{display:flex;gap:10px;flex-wrap:wrap}a,button.link{color:#006d59;text-underline-offset:3px}button.link{border:none;padding:0;text-align:left;background:none;font-weight:600}button.link:hover{text-decoration:underline}article{background:white;border:1px solid #d5e1db;border-radius:12px;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;white-space:nowrap;padding:14px;border-bottom:1px solid #e4ede7}th{background:#e5efeb;font-size:12px;letter-spacing:.3px;color:#36594e}td:nth-child(2),th:nth-child(2),td:nth-child(3),th:nth-child(3){text-align:left;white-space:normal;min-width:155px}td:nth-child(2){min-width:210px}tbody tr:hover{background:#f6faf8}td small{display:block;color:#567268;font-size:12px}td:first-child{font-weight:650;text-align:center}td strong{color:#005a49}em{color:#925817;font-size:12px;display:block;font-style:normal}footer{display:flex;align-items:center;gap:12px;padding:16px 0 42px;color:#557469;font-size:13px}#msg{margin:16px 0}#back{margin-top:13px}button:disabled{opacity:.42;cursor:default}#next{margin-left:auto}dialog{border:none;border-radius:18px;width:min(535px,92vw);color:inherit;padding:28px}dialog::backdrop{background:#061f1ebb}h2{margin:8px 0 10px}dialog a{display:inline-block;margin:10px 16px 0 0}#close{float:right}#more{overflow-wrap:anywhere}#events{max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid teal}#count{flex:1}@media(max-width:680px){main,header>div{padding-inline:15px}header small{display:none}header>div{padding-block:14px}section>*{flex:1}th,td{padding:10px}footer{flex-wrap:wrap}#count{min-width:100%}nav{gap:15px}h1{margin-top:22px}}[hidden]{display:none!important}
+#ask,.tools,#examples,.stats,.row,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#query{font-size:18px;padding:15px 18px;min-width:0;width:100%}#submit{font-size:17px;font-weight:600;background:#00745b;color:white;padding:15px 30px;border:none}#submit:hover{background:#005e4d}
+#examples{margin:12px 0 20px}#examples button{font-size:13px;border-radius:20px;padding:7px 13px}#examples button:hover{border-color:teal}
+.tools{font-size:13px;color:#456a60;gap:13px;border-bottom:1px solid #d5e1db;padding-bottom:18px}
+#method{padding:7px 10px;color:#153a34;font-weight:600}#how{flex:1;min-width:220px}
+#info{margin:17px 0}#info p{font-size:13px}.chips{margin-top:8px}.chips span,.pos{background:#dcf2e9;color:#175c4b;padding:4px 10px;border-radius:6px;font-size:13px}
+#hits article{margin:12px 0;padding:20px 24px}#hits h2{margin:0;font-size:21px;line-height:1.3}.num{color:#638173;font-size:14px}.pos{margin-left:auto;font-weight:600}.stats{margin:14px 0 8px;gap:16px 36px;font-variant-numeric:tabular-nums}.stats span{color:#456a60;font-size:13px}.stats b{font-size:17px;color:#153a34;display:block}
+#hits p{font-size:14px;margin:6px 0}#hits a{font-size:13px;margin-right:16px}#hits .codes{overflow-wrap:anywhere;line-height:1.8;font:13px/1.8 monospace;color:#1c624f}#finder{padding-bottom:50px}
+@media(max-width:680px){nav button{font-size:13px}#query{font-size:16px;padding:12px}#submit{font-size:16px;padding:12px 17px}#hits article{padding:15px}#hits h2{font-size:18px}.stats{gap:12px}.stats b{font-size:15px}.pos{margin-left:0}}
+nav{flex-wrap:wrap;row-gap:0}#bench section{margin-bottom:14px}#bench article{padding:18px 22px;margin-top:12px}#bench summary{cursor:pointer;font-size:17px;font-weight:600}#bench ol{padding-left:22px}#bench li{padding:6px 0}#bench strong{color:#00634f}#bench small{color:#567268}#bench em{font-size:14px;display:inline}
+#cardsMusic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:15px}#cardsMusic article{padding:18px 22px;overflow-wrap:anywhere}#cardsMusic h2{font-size:18px;margin:6px 0}#cardsMusic p{margin:8px 0}#cardsMusic a{font-size:14px}#findMusic{flex:1;min-width:215px}
+</style>
+<header><div><svg viewBox="0 0 54 44" fill="none" stroke="#90eed0" stroke-width="3" stroke-linecap="round"><path d="M47 6C27 3-3 20 9 23S50 9 45 21C40 33 12 41 4 36"/><circle cx="43" cy="33" r="3" fill="#90eed0"/></svg><b>SkateSearch</b><small>Фигурное катание &nbsp; / &nbsp; Поиск по прокатам</small></div></header>
+<main><h1 id="title"></h1><p id="subtitle"></p>
+<nav><button id="discover">Поиск по описанию</button><button id="music">Музыка и костюмы</button><button id="ws">Топ-10 ISU</button><button id="all">Все результаты</button><button id="audit">Проверка поиска</button></nav>
+<div id="musicPanel" hidden>
+<section><select id="typeMusic" aria-label="Источник сведений"><option value="event">Конкретный турнир</option><option value="season">Анонсы сезона</option></select>
+<select id="yearMusic" aria-label="Сезон"></select><select id="discMusic" aria-label="Дисциплина"></select>
+<input type="search" aria-label="Найти описание" id="findMusic" placeholder="Например, кимоно, Daft Punk или Queen"><button id="clearMusic">Сбросить</button></section>
+<p id="infoMusic" role="status"></p><div id="cardsMusic"></div>
+<footer><button id="prevMusic">Назад</button><button id="nextMusic">Дальше</button></footer></div>
+<div id="finder">
+<form id="ask"><input id="query" type="search" maxlength="400" required aria-label="Описание проката" placeholder="Например, Ханю на Олимпийских играх"><button id="submit">Найти</button></form>
+<div id="examples"></div>
+<div class="tools"><select id="method" aria-label="Способ поиска"></select><span id="how"></span></div>
+<div id="info" role="status"></div><div id="hits"></div><button id="loadMore" hidden>Ещё 10</button>
+</div><div id="archive" hidden><section><select id="year" aria-label="Сезон"></select><select id="disc" aria-label="Дисциплина"></select><select id="events" aria-label="Турнир"></select><input id="q" type="search" aria-label="Поиск по имени, стране или элементу" placeholder="Имя или страна"><button id="reset">Сбросить</button></section>
+<button hidden id="back">← К рейтингу</button><p id="msg"></p><article><table><thead id="head"></thead><tbody id="body"></tbody></table></article>
+<footer><span id="count"></span><button id="prev">Назад</button><button id="next">Дальше</button></footer></div>
+<div id="bench" hidden>
+<section><select id="batch" aria-label="Набор"><option value="public">24 опубликованных вопроса</option><option value="fresh">40 новых вопросов</option><option value="example">2 примера с платьем</option><option value="test">500 прежних запросов</option></select><select id="against" aria-label="С чем сравнить"><option>BM25</option><option value="Templates">Без свободных вопросов</option><option>V6</option><option>NoChar</option><option>MiniLM</option><option>RRF</option><option>Linear</option><option>Offline</option><option>NoQuery</option><option>NoCos</option><option>NoIVF</option><option>NoRRF</option></select><select id="style" aria-label="Источник"><option value="">Все формулировки</option><option value="public">Опубликованные</option><option value="authored">Свободные</option><option value="generated">Шаблонные</option></select>
+<select id="topic" aria-label="Тема"><option value="">Все темы</option><option value="program">Программы и костюмы</option><option value="person">Спортсмены</option><option value="event">Турниры</option><option value="story">Изменения мест</option><option value="protocol">Протоколы</option></select>
+<select id="quality" aria-label="Точность"><option value="">Все результаты Final</option><option value="first">Точный на первом месте</option><option value="low">Точный на местах 2–10</option><option value="miss">Нет точного в десятке</option></select>
+<input type="search" id="word" placeholder="Текст запроса или ID" aria-label="Текст запроса или ID"></section>
+<p>Раскройте вопрос, чтобы увидеть критерий и обе выдачи. Оценка 2 означает точное попадание, 1 — частичное, 0 — нерелевантный результат. Оценки подготовлены с помощью ИИ.</p><p id="nqueries"></p><div id="judgments"></div><footer><button id="qprev">Назад</button><button id="qnext">Дальше</button></footer></div>
+<dialog id="modal"><button id="close" aria-label="Закрыть">✕</button><div id="more"></div></dialog></main>
+<script>
+const [eventNames,discNames,docs,rankings,catalog]=/*DATA*/null;
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const season=y=>(y-1)+'/'+String(y).slice(-2),opt=(v,label)=>'<option value="'+esc(v)+'">'+esc(label)+'</option>';
+const link=(url,txt)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+txt+'</a>';
+let mode='ws',page=0,subset=null,previous;
+const allIndices=docs.map((d,i)=>i).sort((a,b)=>docs[b][3]-docs[a][3]||docs[a][10]-docs[b][10]||a-b);
+function setMode(m){
+ mode=m;subset=null;page=0;
+ $('musicPanel').hidden=m!=='music';
+ const ws=m==='ws';
+ $('bench').hidden=m!=='audit';$('archive').hidden=m==='discover'||m==='audit'||m==='music';$('finder').hidden=m!=='discover';
+ for(let id of ['discover','music','ws','all','audit'])$(id).classList.toggle('sel',m===id);
+ if(m==='music'){
+  $('title').textContent='Музыка и костюмы';
+  $('subtitle').textContent='169 выступлений с описанием. Отдельно собраны 275 сезонных анонсов. В анонсах музыка могла измениться к старту.';
+  showMusic();return;
+ }
+ if(m==='audit'){
+ $('title').textContent='Как справился поиск?';
+ $('subtitle').textContent='Здесь сохранены результаты теста. Нажми на запрос, чтобы сравнить десятки двух моделей. Эталоны составлены по фактам архива. 2 — точный ответ, 1 — частичный, 0 — мимо.';
+ inspectQueries();return;
+ }
+ if(m==='discover'){
+ $('title').textContent='Какой прокат ты помнишь?';
+ $('subtitle').textContent='Введи запрос своими словами. 8 173 старта. Музыка или костюмы описаны у 169 из них. Уточни год, страну или название программы.';
+ return;
+ }
+ $('year').innerHTML=(ws?'':opt('','Все сезоны'))+Array.from({length:ws?16:17},(_,i)=>opt(2026-i,season(2026-i))).join('');
+ $('disc').innerHTML=(ws?'':opt('','Все дисциплины'))+Object.entries(discNames).map(x=>opt(...x)).join('');
+ $('events').innerHTML=opt('','Все турниры')+Object.entries(eventNames).map(x=>opt(...x)).join('');
+ $('events').hidden=ws;$('q').value='';$('q').placeholder=ws?'Имя или страна':'Имя, страна или элемент';
+ $('title').textContent=ws?'Мировой рейтинг ISU':'Результаты соревнований';
+ $('subtitle').textContent=ws?'Выбери сезон и дисциплину. Баллы относятся к лучшему по сумме старту в архиве за этот сезон.':'В одной строке показаны обе программы на одном турнире. Нажми на имя, чтобы открыть подробности.';
+ for(let id of ['ws','all'])$(id).classList.toggle('sel',m===id);
+ render();
+}
+function render(){
+ let ws=mode==='ws',y=+$('year').value,g=$('disc').value,e=$('events').value,q=norm($('q').value);
+ const match=(d,n='')=>!q||norm([d[0],d[1],d[2],d[17],n].join(' ')).includes(q);
+ const rows=ws?rankings.filter(r=>r[0]===y&&r[1]===g&&match(docs[r[4]],r[3])):(subset||allIndices).filter(i=>{let d=docs[i];return (!y||d[15]===y)&&(!g||d[5]===g)&&(!e||d[4]===e)&&match(d)}).map(i=>[0,0,docs[i][10],docs[i][0],i]);
+ $('back').hidden=!subset;
+ $('msg').innerHTML=ws?(rows.length?link(rows[0][6],'Источник рейтинга')+' · '+esc(rows[0][8])+' · Клик по имени открывает старты сезона. Если их нет, отдельно указан прошлый сезон.':'Нет совпадений'):'Рейтинг показан только для первой десятки. КП / РТ и ПП / ПТ включают баллы и место за сегмент.';
+ $('head').innerHTML='<tr>'+[ws?'№ ISU':'Место', 'Спортсмен / пара','Турнир','КП / РТ','ПП / ПТ','Сумма',ws?'Место':'№ ISU','Источник'].map(s=>'<th>'+s+'</th>').join('')+'</tr>';
+ $('body').innerHTML=rows.slice(page*25,(page+1)*25).map(r=>{
+ let i=r[4],d=docs[i],alt=ws&&!r[5];
+ return '<tr><td>'+r[2]+'</td><td><button class="link" data-id="'+i+'" data-ids="'+(ws?r[7].join(','):'')+'">'+esc(r[3])+'</button><small>'+esc(d[2])+' · '+discNames[d[5]]+'</small></td><td>'+esc(eventNames[d[4]])+' '+d[3]+(alt?'<em>Нет старта за '+season(y)+' · пример за '+season(d[15])+'</em>':'')+'</td><td>'+d[7].toFixed(2)+'<small>№ '+d[6]+'</small></td><td>'+d[9].toFixed(2)+'<small>№ '+d[8]+'</small></td><td><strong>'+d[11].toFixed(2)+'</strong></td><td>'+(ws?d[10]:d[12]||'—')+'</td><td>'+link(d[13],'Итоги')+(d[14]?'<small>'+link(d[14],'ISU PDF')+'</small>':'')+'</td></tr>';
+ }).join('')||'<tr><td colspan="8">Ничего не найдено</td></tr>';
+ $('prev').hidden=$('next').hidden=rows.length<=25;
+ $('prev').disabled=!page;$('next').disabled=(page+1)*25>=rows.length;
+ $('count').textContent='Записей '+rows.length+(rows.length>25?' · Страница '+(page+1)+' из '+Math.ceil(rows.length/25):'')+'  ·  Прочерк означает отсутствие данных в выбранной десятке.';
+}
+$('body').onclick=ev=>{
+ const el=ev.target.closest('button');if(!el)return;
+ const d=docs[+el.dataset.id];
+ if(el.dataset.ids){previous=[$('year').value,$('disc').value,$('q').value];setMode('all');subset=el.dataset.ids.split(',').map(Number);render();return}
+ $('more').innerHTML='<h2>'+esc(d[0])+'</h2><p>'+esc(eventNames[d[4]])+' '+d[3]+' · '+discNames[d[5]]+'</p><strong>'+d[7].toFixed(2)+' + '+d[9].toFixed(2)+' = '+d[11].toFixed(2)+'</strong><p>Место после первой части '+d[6]+' · Итог '+d[10]+'</p><p>'+(d[17]?'Элементы произвольной<br>'+esc(d[17]):'Детальный протокол в архив не загружен.')+'</p>'+link(d[13],'Результаты')+(d[14]?link(d[14],'Протокол ISU'):'');
+ $('modal').showModal()
+}
+$('back').onclick=()=>{setMode('ws');[$('year').value,$('disc').value,$('q').value]=previous;render()};
+$('close').onclick=()=>$('modal').close();
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+for(let id of ['disc','events','year','q'])$(id).oninput=()=>{page=0;render()};
+for(let id of ['discover','music','ws','all','audit'])$(id).onclick=()=>setMode(id);
+$('reset').onclick=()=>setMode(mode);
+/*SEARCH*/
+</script></html>

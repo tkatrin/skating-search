@@ -1,0 +1,3 @@
+qid	group	intent	query	exact	partial	criterion	origin
+example001	program	free	Девушка, выступавшая в красном платье на Олимпиаде 2018	2018-OG-W-01 2018-OG-W-06 2018-OG-W-10		Полное совпадение описания в архиве	authored
+example002	program	free	Девушка в красной пачке под Дон Кихота на Олимпиаде 2018	2018-OG-W-01		Полное совпадение описания в архиве	authored
